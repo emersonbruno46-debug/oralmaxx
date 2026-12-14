@@ -42,8 +42,8 @@ const SPACES: Space[] = [
   },
   {
     src: '/images/local/espera.webp',
-    label: 'Consultório',
-    alt: 'Consultório da OralMaxx com iluminação quente',
+    label: 'Ambiente interno',
+    alt: 'Ambiente interno da OralMaxx com iluminação quente',
     className: 'col-span-2 aspect-[3/2] lg:aspect-auto',
   },
 ];
