@@ -19,7 +19,7 @@ const DENTISTS: Dentist[] = [
     title: 'Cirurgião-Dentista',
     cro: 'CRO-MG CD-35235',
     areas: 'Ortodontia e Implantodontia',
-    photo: '/images/equipe/dr-leo.webp',
+    photo: '/images/equipe/leo-recorte.webp',
     note: 'Responsável técnico',
   },
   {
@@ -27,14 +27,14 @@ const DENTISTS: Dentist[] = [
     title: 'Cirurgiã-Dentista',
     cro: 'CRO-MG 53528',
     areas: 'Estética Odontológica, Endodontia e Periodontia',
-    photo: '/images/equipe/dra-fernanda.webp',
+    photo: '/images/equipe/fernanda-recorte.webp',
   },
   {
     name: 'Dra. Ágatha',
     title: 'Cirurgiã-Dentista',
     cro: 'CRO-MG 73234',
     areas: 'Odontologia clínica e Harmonização Orofacial',
-    photo: '/images/equipe/dra-agatha.webp',
+    photo: '/images/equipe/agatha-recorte.webp',
   },
 ];
 
@@ -74,28 +74,37 @@ export const TeamSection: React.FC = () => (
       <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {DENTISTS.map((d, i) => (
           <Reveal key={d.name} delay={i * 0.08}>
-            <article className="group h-full overflow-hidden rounded-[30px] bg-white text-brand-navy-dark">
-              <div className="relative aspect-[4/5] overflow-hidden">
-                <img
-                  src={d.photo}
-                  alt={`${d.name}, ${d.title.toLowerCase()} da OralMaxx`}
-                  width={800}
-                  height={1000}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
-                {d.note && (
-                  <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-white/25 px-3.5 py-1.5 text-[12px] font-semibold text-white backdrop-blur-md">
-                    {d.note}
-                  </span>
-                )}
-              </div>
-              <div className="p-6 sm:p-7">
-                <h3 className="font-serif text-2xl font-medium tracking-tight">{d.name}</h3>
-                <p className="mt-2 text-[15px] leading-snug text-ink-secondary">{d.areas}</p>
-                <span className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-blue-soft px-3.5 py-1.5 text-[12.5px] font-semibold text-brand-navy">
-                  <BadgeCheck className="h-4 w-4" />
+            <article className="group relative aspect-[3/4] overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-b from-white/[0.07] to-white/[0.01]">
+              {/* brilho atrás da pessoa */}
+              <div
+                aria-hidden="true"
+                className="absolute left-1/2 top-[18%] h-[70%] w-[90%] -translate-x-1/2 rounded-full bg-brand-blue/30 blur-[70px] transition-opacity duration-700 group-hover:opacity-100 motion-reduce:transition-none sm:opacity-70"
+              />
+              <img
+                src="/brand/oralmaxx-simbolo.svg"
+                alt=""
+                aria-hidden="true"
+                className="absolute left-1/2 top-[8%] w-[78%] -translate-x-1/2 opacity-[0.06]"
+              />
+              <img
+                src={d.photo}
+                alt={`${d.name}, ${d.title.toLowerCase()} da OralMaxx`}
+                width={800}
+                height={1000}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-x-0 bottom-[16%] h-[86%] w-full object-contain object-bottom transition-transform duration-700 ease-out [mask-image:linear-gradient(to_bottom,#000_70%,transparent_100%)] group-hover:-translate-y-2 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+              />
+              {d.note && (
+                <span className="absolute left-4 top-4 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[12px] font-semibold text-white backdrop-blur-md">
+                  {d.note}
+                </span>
+              )}
+              <div className="absolute inset-x-3 bottom-3 rounded-[24px] border border-white/20 bg-white/10 p-5 text-white shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)] backdrop-blur-xl sm:inset-x-4 sm:bottom-4 sm:p-6">
+                <h3 className="font-serif text-[22px] font-medium leading-tight tracking-tight sm:text-2xl">{d.name}</h3>
+                <p className="mt-1.5 text-[14px] leading-snug text-white/75">{d.areas}</p>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold text-brand-blue">
+                  <BadgeCheck className="h-3.5 w-3.5" />
                   {d.title} · {d.cro}
                 </span>
               </div>
