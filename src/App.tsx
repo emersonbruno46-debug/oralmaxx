@@ -5,6 +5,7 @@ import { AboutSection } from './components/sections/AboutSection';
 import { TreatmentsSection } from './components/sections/TreatmentsSection';
 import { GuideSection } from './components/sections/GuideSection';
 import { StructureSection } from './components/sections/StructureSection';
+import { InsideSection } from './components/sections/InsideSection';
 import { TeamSection } from './components/sections/TeamSection';
 import { JourneySection } from './components/sections/JourneySection';
 import { FaqSection } from './components/sections/FaqSection';
@@ -26,6 +27,7 @@ export const App: React.FC = () => {
         <TreatmentsSection />
         <GuideSection />
         <StructureSection />
+        <InsideSection />
         <TeamSection />
         <JourneySection />
         <FaqSection />
